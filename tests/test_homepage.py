@@ -1,0 +1,8 @@
+from playwright.sync_api import expect
+from pages.home_page import HomePage
+
+def test_open_homepage(page, env_url):
+
+   home = HomePage(page)
+   home.open_homepage(env_url)
+   expect(page).to_have_url(env_url)
