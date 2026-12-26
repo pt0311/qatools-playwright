@@ -1,5 +1,8 @@
 from playwright.sync_api import expect
 from pages.home_page import HomePage
+import pytest
+
+@pytest.mark.smoke
 
 def test_open_homepage(page, env_url):
 
