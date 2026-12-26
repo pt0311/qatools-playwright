@@ -17,4 +17,19 @@ class ShopPage(BasePage):
     def cart_count(self):
 
         return self.page.get_by_test_id("cart-count")
+    
+    def first_product_link(self):
+        return self.page.get_by_test_id("product-link-1")
+
+    def select_category(self, category_name):
+
+        self.page.get_by_test_id("category-select").select_option(label=category_name)
+
+    def results_count(self):
+
+        return self.page.get_by_test_id("results-count")
+
+    def search_products(self, search_text):
+        
+        self.page.get_by_test_id("search-input").fill(search_text)
 
