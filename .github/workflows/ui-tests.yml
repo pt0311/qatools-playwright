@@ -27,13 +27,17 @@ jobs:
         run: python -m playwright install --with-deps chromium
 
       - name: Run UI tests
-        run: python -m pytest --browser chromium --tracing retain-on-failure
+        run: python -m pytest --browser chromium --tracing retain-on-failure --html=report.html --self-contained-html
 
-      - name: Upload Playwright traces
-        if: failure()
+      - name: Upload test report and traces
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-traces
-          path: test-results/
+          name: ui-test-artifacts
+          path: |
+            report.html
+            test-results/
           if-no-files-found: ignore
           retention-days: 7
+
+          
